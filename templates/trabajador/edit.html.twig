@@ -1,0 +1,15 @@
+{# templates/trabajador/edit.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar Trabajador{% endblock %}
+
+{% block header_title %}Editar Trabajador{% endblock %}
+
+{% block body %}
+<div class="bloque-principal">
+    <div class="bloque-central">
+        {{ include('trabajador/_form.html.twig', {'button_label': 'Actualizar'}) }}
+    </div>
+</div>
+{% endblock %}

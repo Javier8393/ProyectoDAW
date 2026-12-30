@@ -1,0 +1,11 @@
+{# templates/furgoneta/_form.html.twig #}
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+        <div class="btn-form">
+            <button class="btn btn-primary">{{ button_label|default('Guardar') }}</button>
+            {% if app.user and app.request.attributes.get('_route') %}
+                <a class="btn btn-danger" href="{{ path(ruta_cancelar, {'id': furgoneta.id}) }}" >Cancelar</a>
+            {% endif %}
+        </div>
+{{ form_end(form) }}

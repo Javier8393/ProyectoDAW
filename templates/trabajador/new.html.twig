@@ -1,0 +1,15 @@
+{# templates/trabajador/new.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Trabajador Nuevo{% endblock %}
+
+{% block header_title %}Añadir nuevo Trabajador{% endblock %}
+
+{% block body %}
+<div class="bloque-principal">
+    <div class="bloque-central">
+        {{ include('trabajador/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

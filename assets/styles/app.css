@@ -1,0 +1,8 @@
+form.accion {
+    padding: 0;
+    margin: 0;
+}
+
+#myTable tr[hidden] {
+    display: none;
+}

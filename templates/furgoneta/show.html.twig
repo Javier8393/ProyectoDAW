@@ -1,0 +1,28 @@
+{# templates/furgoneta/show.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Datos de la Furgoneta{% endblock %}
+
+{% block header_title %}Detalles de la Furgoneta{% endblock %}
+
+{% from 'macros/macro.html.twig' import tablaShow as tablaShow %}
+
+{% block body %}
+    {% if furgoneta is null %}
+        <h1 class="no-data">SIN FURGONETA ASIGNADA</h1>
+    {% else %}
+        {% set filas = [
+            {'etiqueta': 'Nombre', 'valor': furgoneta.nombreFurgoneta},
+            {'etiqueta': 'Marca', 'valor': furgoneta.marca},
+            {'etiqueta': 'Matrícula', 'valor': furgoneta.matricula},
+            {'etiqueta': 'Trabajador Asignado', 'valor': furgoneta.trabajador ? furgoneta.trabajador.nombreTrabajador : 'Sin asignar'}
+        ] %}
+
+        <div class="bloque-principal">
+            <div class="bloque-central">
+                {{ tablaShow(filas) }}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

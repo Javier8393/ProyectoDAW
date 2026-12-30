@@ -18,3 +18,18 @@
 .phpunit.result.cache
 /phpunit.xml
 ###< symfony/phpunit-bridge ###
+
+# Datos y copias locales
+*.db
+*.db-*
+*.sqlite*
+*.sql
+*.zip
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+/.phpunit.cache/
+/.phpunit.cache-result

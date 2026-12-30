@@ -1,0 +1,61 @@
+{# templates/trabajador/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Trabajadores{% endblock %}
+
+{% block header_title %}Trabajadores{% endblock %}
+
+{% from 'macros/macro.html.twig' import botonesAccion %}
+
+{% block body %}
+<div class="buscador">
+    <input type="text" id="buscadorInput" placeholder="Buscar trabajadores...">
+</div>
+<div class="scroll table-responsive">
+    <a class="btn btn-success ocultar" href="{{ path('app_trabajador_new') }}">Registrar trabajador</a>
+    <table id="myTable" class="table">
+        <thead>
+            <tr>
+                <th class="ocultar-columna">Rol</th>
+                <th>Nombre</th>
+                <th>Telefono</th>
+                <th class="ocultar-columna">Furgoneta</th>
+                <th colspan="4" class="nowrap"><a class="btn btn-success" href="{{ path('app_trabajador_new') }}">Registrar trabajador</a></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trabajador in trabajadores %}
+            <tr>
+                <td class="ocultar-columna">{{ trabajador.rol }}</td>
+                <td>{{ trabajador.nombreApellidos }}</td>
+                <td>{{ trabajador.telefonoTrabajador }}</td>
+                <td class="ocultar-columna">
+            {% if trabajador.furgoneta is not null %}
+                {{ trabajador.furgoneta.nombreFurgoneta }}
+            {% else %}
+                Sin furgoneta asignada
+            {% endif %}
+                </td>
+                {{ botonesAccion(trabajador, 'trabajador', {
+                    'show': {'class': 'primary', 'path': 'app_trabajador_show', 'title': 'Ver detalles del trabajador', 'icon': '🛈'},
+                    'edit': {'class': 'success', 'path': 'app_trabajador_edit', 'title': 'Editar trabajador', 'icon': '✎'}
+                        }) }}
+                        {% if trabajador.rol != 'Encargado' %}
+                    {{ botonesAccion(trabajador, 'trabajador', {
+                        'desasignar': {'class': 'warning', 'path': 'app_trabajador_desasignar', 'title': 'Desasignar furgoneta', 'icon': '✘', 'confirm': true, 'confirmMessage': '¿Estás seguro de que deseas desasignar la furgoneta de este trabajador?'},
+                        'delete': {'class': 'danger', 'path': 'app_trabajador_delete', 'title': 'Eliminar trabajador', 'icon': '⌫', 'confirm': true, 'confirmMessage': '¿Estás seguro de que deseas eliminar a este trabajador?'}
+                    }) }}
+                {% endif %}
+
+            </tr>
+
+                {% else %}
+            <tr>
+                <td colspan="8">No hay trabajadores</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

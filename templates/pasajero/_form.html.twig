@@ -1,0 +1,9 @@
+{# templates/pasajero/_form.html.twig #}
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+        <button class="btn btn-primary">{{ button_label|default('Guardar') }}</button>
+    {% if app.user and app.request.attributes.get('_route') %}
+        <a class="btn btn-danger" href="{{ path('app_furgoneta_pasajeros', {'id': app.user.furgoneta.id}) }}">Cancelar</a>
+    {% endif %}
+{{ form_end(form) }}

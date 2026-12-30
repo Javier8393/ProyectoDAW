@@ -1,0 +1,15 @@
+{# templates/furgoneta/new.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Furgoneta Nueva{% endblock %}
+
+{% block header_title %}Añadir nueva Furgoneta{% endblock %}
+
+{% block body %}
+<div class="bloque-principal">
+    <div class="bloque-central">
+        {{ include('furgoneta/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

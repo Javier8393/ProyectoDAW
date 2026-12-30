@@ -1,0 +1,63 @@
+{# templates/furgoneta/rutas.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Rutas{% endblock %}
+
+{% block header_title %}
+    Rutas {% if furgoneta is not null %}- {{ furgoneta.getNombreFurgoneta() }}{% endif %}
+{% endblock %}
+
+{% block body %}
+{% if furgoneta is null or furgoneta.getPasajeros() is empty%}
+    <h1 class="no-data">SIN RUTAS ASIGNADAS</h1>
+{% else %}
+<div>
+    <div class="container-rutas">
+        <!-- Rutas de la Mañana -->
+        <div class="rutaM scroll bloque-central">
+            <h5>Rutas de la Mañana</h5>
+            {% for ruta, pasajeros in rutasManana %}
+                <div>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <th>{{ ruta }}</th>
+                            </tr>
+                            {% for pasajero in pasajeros %}
+                                <tr>
+                                    <td>{{ pasajero.horarioM ? pasajero.horarioM|date('H:i') : 'Sin horario' }} - {{ pasajero.getNombreApellidos() }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Rutas de la Tarde -->
+        <div class="rutaT scroll bloque-central">
+            <h5>Rutas de la Tarde</h5>
+            {% for ruta, pasajeros in rutasTarde %}
+                <div>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <th>{{ ruta }}</th>
+                            </tr>
+                            {% for pasajero in pasajeros %}
+                                <tr>
+                                    <td>
+                                        {{ pasajero.horarioT ? pasajero.horarioT|date('H:i') : 'Sin horario' }} - {{ pasajero.getNombreApellidos() }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

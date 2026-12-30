@@ -1,0 +1,75 @@
+{# templates/macros/macro_btn_editar.html.twig #}
+
+{# Tabla para mostrar los show de cada entidad #}
+{% macro tablaShow(filas) %}
+<table class="table">
+    <tbody>
+        {% for fila in filas %}
+            <tr>
+                <th>{{ fila.etiqueta }}</th>
+                <td>{{ fila.valor }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endmacro %}
+
+{# Tabla para crear un boton editar #}
+{% macro btn_editar(ruta_editar, id_entidad, clase) %}
+    <a href="{{ path(ruta_editar, {'id': id_entidad}) }}" class="{{ clase }}">Editar</a>
+{% endmacro %}
+
+{#
+    Tabla para crear la distribucion especial
+    del formulario para crear y editar pasajeros
+#}
+{% macro formularioPasajero(form, button_label) %}
+    {{ form_start(form) }}
+    {{ form_errors(form) }}
+    <div class="bloque-principal">
+        <div class="bloque-izquierda">
+            <h4>Información:</h4>
+            {{ form_row(form.nombre_pasajero) }}
+            {{ form_row(form.apellidos_pasajero) }}
+            {{ form_row(form.telefono_pasajero) }}
+            {{ form_row(form.direccion_pasajero) }}
+            {{ form_row(form.movilidad_pasajero) }}
+        </div>
+        <div class="bloque-central">
+            <h4>Horarios Mañana:</h4>
+            {{ form_row(form.furgoneta_m) }}
+            {{ form_row(form.ruta_m) }}
+            {{ form_row(form.horario_m) }}
+        </div>
+        <div class="bloque-derecha">
+            <h4>Horarios Tarde:</h4>
+            {{ form_row(form.furgoneta_t) }}
+            {{ form_row(form.ruta_t) }}
+            {{ form_row(form.horario_t) }}
+        </div>
+    </div>
+    <div class="btn-form">
+        <button class="btn btn-primary">{{ button_label }}</button>
+        <a class="btn btn-danger" href="{{ path('app_pasajero_index') }}">Cancelar</a>
+    </div>
+    {{ form_end(form) }}
+{% endmacro %}
+
+{# Tabla para crear un boton de accion para cualquier entidad #}
+{% macro botonesAccion(entidad, entidad_tipo, acciones) %}
+    {% for clave, detalles in acciones %}
+        <td>
+            {% set url = path(detalles.path, {id: entidad.id}) %}
+            {% if detalles.confirm|default(false) %}
+                <form method="post" class="accion" action="{{ url }}" data-confirm="{{ detalles.confirmMessage }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token(detalles.path ~ entidad.id) }}">
+                    <button type="submit" class="btn btn-{{ detalles.class }}" title="{{ detalles.title }}" aria-label="{{ detalles.title }}">{{ detalles.icon }}</button>
+                </form>
+            {% else %}
+                <a class="btn btn-{{ detalles.class }}" href="{{ url }}" title="{{ detalles.title }}" aria-label="{{ detalles.title }}">
+                    {{ detalles.icon|default('') }} {{ detalles.text|default('') }}
+                </a>
+            {% endif %}
+        </td>
+    {% endfor %}
+{% endmacro %}

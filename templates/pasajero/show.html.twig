@@ -1,0 +1,32 @@
+{# templates/pasajero/show.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ficha del Pasajero{% endblock %}
+
+{% block header_title %}Detalles del Pasajero{% endblock %}
+
+{% from 'macros/macro.html.twig' import tablaShow as tablaShow %}
+
+{% set filas = [
+    {'etiqueta': 'Nombre y Apellidos', 'valor': pasajero.nombrePasajero ~ ' ' ~ pasajero.apellidosPasajero},
+    {'etiqueta': 'Movilidad', 'valor': pasajero.movilidadPasajero},
+    {'etiqueta': 'Teléfono', 'valor': pasajero.telefonoPasajero},
+    {'etiqueta': 'Dirección', 'valor': pasajero.direccionPasajero},
+    {'etiqueta': 'Horario de Mañana', 'valor': pasajero.furgonetaM ?
+        pasajero.furgonetaM.nombreFurgoneta ~
+        ' - ' ~ pasajero.rutaM ~
+        ' a las ' ~ (pasajero.horarioM ? pasajero.horarioM|date('H:i') : 'Sin horario') : 'Sin asignar'},
+    {'etiqueta': 'Horario de Tarde', 'valor': pasajero.furgonetaT ?
+        pasajero.furgonetaT.nombreFurgoneta ~
+        ' - ' ~ pasajero.rutaT ~
+        ' a las ' ~ (pasajero.horarioT ? pasajero.horarioT|date('H:i') : 'Sin horario') : 'Sin asignar'}
+] %}
+
+{% block body %}
+<div class="bloque-principal">
+    <div class="bloque-central">
+        {{ tablaShow(filas) }}
+    </div>
+</div>
+{% endblock %}

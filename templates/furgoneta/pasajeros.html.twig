@@ -1,0 +1,66 @@
+{# templates/furgoneta/pasajeros.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Pasajeros{% endblock %}
+
+{% block header_title %}
+    Pasajeros {% if furgoneta is not null %}- {{ furgoneta.getNombreFurgoneta() }}{% endif %}
+{% endblock %}
+
+{% block body %}
+    {% if furgoneta is null or furgoneta.getPasajeros() is empty %}
+        <h1 class="no-data">SIN PASAJEROS ASIGNADOS</h1>
+    {% else %}
+
+        <div class="buscador">
+            <input type="text" id="buscadorInput" placeholder="Buscar pasajeros...">
+        </div>
+        <div class="scroll">
+        <table id="myTable" class="table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th class="ocultar-columna">Dirección</th>
+                    <th class="ocultar-columna">Mañana</th>
+                    <th class="ocultar-columna">Tarde</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pasajero in pasajeros %}
+                    <tr>
+                        <td>{{ pasajero.nombrePasajero }} {{ pasajero.apellidosPasajero }}</td>
+                        <td>{{ pasajero.telefonoPasajero }}</td>
+                        <td class="ocultar-columna nowrap">{{ pasajero.direccionPasajero }}</td>
+
+                        {% if pasajero.furgonetaM is not null and furgoneta == pasajero.furgonetaM %}
+                            <td class="ocultar-columna">
+                                {{ pasajero.rutaM }}<br>
+                                {{ pasajero.horarioM ? pasajero.horarioM|date('H:i') : '' }}
+                            </td>
+                        {% else %}
+                            <td class="ocultar-columna"> - </td>
+                        {% endif %}
+
+                        {% if pasajero.furgonetaT is not null and furgoneta == pasajero.furgonetaT %}
+                            <td class="ocultar-columna">
+                                {{ pasajero.rutaT }}<br>
+                                {{ pasajero.horarioT ? pasajero.horarioT|date('H:i') : '' }}
+                            </td>
+                        {% else %}
+                            <td class="ocultar-columna"> - </td>
+                        {% endif %}
+
+                        <td>
+                            <a class="btn btn-primary" href="{{ path('app_pasajero_show', {'id': pasajero.id}) }}">🛈</a>
+                        </td>
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+{% endblock %}

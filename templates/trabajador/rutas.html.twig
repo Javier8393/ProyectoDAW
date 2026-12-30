@@ -1,0 +1,45 @@
+{# templates/trabajador/rutas.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Rutas - Panel de Control{% endblock %}
+
+{% block header_title %}Panel de Control de Rutas{% endblock %}
+
+{% block body %}
+<div class="buscador">
+    <input type="text" id="buscadorInput" placeholder="Buscar trabajadores...">
+</div>
+<div class="scroll">
+    <table id="myTable" class="table">
+        <thead>
+            <tr>
+                <th>Trabajador</th>
+                <th>Furgoneta</th>
+                <th>Rutas</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trabajador in trabajadoresConInfo %}
+            <tr>
+                <td>{{ trabajador.getNombreTrabajador() }} {{ trabajador.getApellidosTrabajador() }}</td>
+                <td>
+                    {% if trabajador.furgoneta %}
+                        {{ trabajador.furgoneta.getNombreFurgoneta() }}
+                    {% else %}
+                        Sin furgoneta asignada
+                    {% endif %}
+                </td>
+                <td>
+                    {% if trabajador.furgoneta and trabajador.furgoneta.getPasajeros() is not empty %}
+                        <a class="btn btn-primary" href="{{ path('app_furgoneta_rutas', {'id': trabajador.furgoneta.id}) }}">Ver Rutas</a>
+                    {% else %}
+                        Sin rutas asignadas
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

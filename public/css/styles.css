@@ -1,0 +1,435 @@
+/* Variables */
+:root {
+    --color-borde: #d6d6d6;
+    --color-fondo: #f7f7f7;
+    --color-sombra: rgba(0, 0, 0, 0.1);
+    --color-texto: #333333;
+    --color-acento: #0056b3;
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --espaciado: 10px;
+    --radio-borde: 8px;
+}
+
+/* Estilo base y reset */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: var(--fuente-principal);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 90vh;
+}
+
+/* Encabezados */
+h1, h2, h3, h4, h5, h6 {
+    margin: 10px 0;
+    text-align: center;
+}
+
+/* Quitar puntos de los elementos de lista */
+ul, ul li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    padding: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    width: 100%;
+    table-layout: auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th, table td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: var(--color-acento);
+    color: white;
+}
+
+.table ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.5em;
+}
+
+.table li {
+    padding: 0.2em 0;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.scroll {
+    height: 500px;
+    overflow-y: scroll;
+}
+
+/* Enlaces y Botones */
+.btn{
+    font-family: var(--fuente-principal);
+    color: white;
+    width: calc(100% - 10px);
+    padding: 10px 20px;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    border-radius: 20px;
+    background-color: var(--color-acento);
+    display: inline-block;
+    margin-right: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 16px;
+    font-weight: bold;
+
+}
+
+/* Efectos de hover para botones */
+.btn:hover {
+    opacity: 0.9;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Botones del Menú  */
+.btn-menu {
+    margin-bottom: 0.5em;
+    background-image: linear-gradient(to right, #0077ff, #0055d4);
+}
+
+.btn-menu-dark {
+    margin-bottom: 0.5em;
+    background-image: linear-gradient(to right, #192a56, #121a2e);
+}
+
+.btn-logout {
+    background-image: linear-gradient(to right, #92989c, #5a6574);
+}
+
+/*.chofer {margin-top: 15em;}
+.encargado {margin-top: 2.6em;}
+
+/* Botones de las tablas  */
+.btn-primary {
+    background-image: linear-gradient(to right, #0077ff, #0088ff);
+}
+
+.btn-success {
+    background-image: linear-gradient(to right, #0066f4, #0077ff);
+}
+
+.btn-warning {
+    background-image: linear-gradient(to right, #0055d4, #0066f4);
+}
+
+.btn-danger {
+    background-image: linear-gradient(to right, #0044b4, #0055d4);
+}
+
+/* Estilos para botones con iconos */
+.btn i {
+    margin-right: 5px; /* Espacio entre el icono y el texto */
+}
+
+/* Efectos de hover  */
+.btn-primary:hover, .btn-primary-dark:hover, .btn-success:hover, .btn-warning:hover, .btn-danger:hover {
+    opacity: 0.8;
+}
+
+/*Botones para los formularioss*/
+.btn-form {
+    display: flex;
+    margin-top: 10px;
+}
+
+/* Color para los mensajes en caso de que no tenga furgoneta, pasajeros o rutas asignadas */
+.no-data { color: #f44336;}
+
+/* Estilos base del formulario */
+form {
+    padding: var(--espaciado);
+}
+
+.form-group {
+    margin-bottom: var(--espaciado);
+}
+
+/* Estilo del formulario login */
+.formulario {
+    max-width: 500px;
+    margin: var(--espaciado) auto;
+    padding: var(--espaciado);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-fondo);
+    box-shadow: 0 4px 8px var(--color-sombra);
+}
+
+/* Bloque principal para formularios y los show*/
+.bloque-principal {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: var(--espaciado);
+}
+
+/* Bloques izquierda, central y derecha para formularios y los show*/
+.bloque-izquierda, .bloque-central, .bloque-derecha {
+    flex: 1;
+    margin: 5px;
+    padding: var(--espaciado);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-fondo);
+    box-shadow: 0 2px 4px var(--color-sombra);
+    max-width: 500px;
+    min-width: 250px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    transition: border-color 0.3s ease-in-out;
+}
+
+input:focus, select:focus {
+    border-color: var(--color-acento);
+    outline: none;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Contenedores */
+.container-principal, .container-rutas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 100%;
+    margin-bottom: 15px;
+    height: 100%;
+
+}
+
+.container-rutas {
+    justify-content: center;
+}
+
+.container-principal{
+    position: relative;
+}
+
+.container-izquierda, .rutaM, .rutaT {
+    flex: 1;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.container-izquierda {
+    position: absolute;
+    width: 20%;
+    z-index: 2;
+    display: block;
+    margin-right: 20px;
+    padding: 10px;
+    height: 100%;
+}
+
+.buscador {
+    margin-bottom: 10px;
+}
+
+.container-izquierda.active {display: block;}
+
+.container-derecha {
+    flex: 3;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    margin-right: 20px;
+    margin-left: calc(20% + 20px);
+    margin-bottom: 15px;
+    height: 100%;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.ocultar {
+    display: none;
+}
+
+.menu {
+    position: relative;
+    height: 100%;
+}
+
+.menu-nav {
+    width: 100%;
+}
+
+.menu-logout {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Personalizar la barra de desplazamiento vertical */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-acento);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0044b4;
+}
+
+/* Personalizar la barra de desplazamiento horizontal */
+::-webkit-scrollbar-horizontal {
+    height: 10px;
+}
+
+::-webkit-scrollbar-horizontal-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-horizontal-thumb {
+    background: var(--color-acento);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-horizontal-thumb:hover {
+    background: #0044b4;
+}
+
+
+@media only screen and (max-width: 600px){
+    /* Botones y enlaces */
+    .btn, a {
+        display: block;
+        box-sizing: border-box;
+        margin-bottom: var(--espaciado);
+    }
+
+    .btn-primary, .btn-success, .btn-warning, .btn-danger {
+        width: auto;
+    }
+
+    /*Tablas*/
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    tr {
+        margin-bottom: 0.625em;
+    }
+
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+    }
+
+    td:before {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        content: attr(data-label);
+    }
+
+    .ocultar-columna {
+        display: none;
+    }
+
+
+    /* Contenedor principal y sus elementos */
+    .container-principal, .container-izquierda, .container-derecha {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: var(--espaciado);
+    }
+
+    /* Formularios y contenedores de formularios */
+    .formulario, .bloque-principal, .bloque-izquierda, .bloque-central, .bloque-derecha {
+        width: auto;
+        margin: var(--espaciado);
+        box-sizing: border-box;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .container-izquierda {
+        background-color: #f0f0f0;
+        display: none;
+        position: fixed;
+        width: 80%;
+        height: 100%;
+        z-index: 2;
+        left: 0;
+    }
+
+    .container-derecha {
+        margin-left: 0;
+
+    }
+
+    .menu-nav {
+        height: 25em;
+        width: 100%;
+    }
+
+    .menu-logout {
+        position: static;
+        width: 100%;
+    }
+
+}

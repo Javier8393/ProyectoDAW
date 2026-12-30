@@ -1,0 +1,25 @@
+{# templates/trabajador/show.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ficha Personal{% endblock %}
+
+{% block header_title %}Detalles del Trabajador{% endblock %}
+
+{% from 'macros/macro.html.twig' import tablaShow as tablaShow %}
+
+{% set filas = [
+    {'etiqueta': 'Usuario', 'valor': trabajador.usuario},
+    {'etiqueta': 'Rol', 'valor': trabajador.rol},
+    {'etiqueta': 'Nombre y Apellidos', 'valor': trabajador.nombreTrabajador ~ ' ' ~ trabajador.apellidosTrabajador},
+    {'etiqueta': 'Teléfono', 'valor': trabajador.telefonoTrabajador},
+    {'etiqueta': 'Furgoneta', 'valor': trabajador.furgoneta ? trabajador.furgoneta.nombreFurgoneta : 'Sin furgoneta asignada'}
+] %}
+
+{% block body %}
+<div class="bloque-principal">
+    <div class="bloque-central">
+        {{ tablaShow(filas) }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{# templates/pasajero/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Lista pasajeros{% endblock %}
+
+{% block header_title %}Lista de pasajeros{% endblock %}
+
+{% from 'macros/macro.html.twig' import botonesAccion %}
+
+{% block body %}
+
+<div class="buscador">
+    <input type="text" id="buscadorInput" placeholder="Buscar pasajeros...">
+</div>
+<div class="scroll">
+    <a class="btn btn-success ocultar" href="{{ path('app_pasajero_new') }}">Registrar pasajero</a>
+    <table id="myTable" class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Telefono</th>
+                <th class="ocultar-columna">Direccion</th>
+                <th class="ocultar-columna">Mañana</th>
+                <th class="ocultar-columna">Tarde</th>
+                <th colspan="3" class="nowrap"><a class="btn btn-success" href="{{ path('app_pasajero_new') }}">Registrar pasajero</a></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pasajero in pasajeros %}
+            <tr>
+                <td>{{ pasajero.nombrePasajero }} {{ pasajero.apellidosPasajero }}</td>
+                <td>{{ pasajero.telefonoPasajero }}</td>
+                <td class="ocultar-columna nowrap">{{ pasajero.direccionPasajero }}</td>
+
+                {% if pasajero.furgonetaM is not null %}
+                    <td class="ocultar-columna nowrap">
+                        {{ pasajero.furgonetaM.nombreFurgoneta }}<br>
+                    </td>
+                {% else %}
+                    <td class="ocultar-columna"> - </td>
+                {% endif %}
+
+                {% if pasajero.furgonetaT is not null %}
+                    <td class="ocultar-columna nowrap">
+                        {{ pasajero.furgonetaT.nombreFurgoneta }}<br>
+                    </td>
+                {% else %}
+                    <td class="ocultar-columna"> - </td>
+                {% endif %}
+
+                {{ botonesAccion(pasajero, 'pasajero', {
+                    'show': {'class': 'primary', 'path': 'app_pasajero_show', 'title': 'Ver detalles del pasajero', 'icon': '🛈'},
+                    'edit': {'class': 'success', 'path': 'app_pasajero_edit', 'title': 'Editar pasajero', 'icon': '✎'},
+                    'delete': {'class': 'danger', 'path': 'app_pasajero_delete', 'title': 'Eliminar pasajero', 'icon': '⌫', 'confirm': true, 'confirmMessage': '¿Estás seguro de que deseas eliminar a este pasajero?'}
+                }) }}
+
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8">No hay pasajeros</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

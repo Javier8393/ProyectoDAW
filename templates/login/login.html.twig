@@ -1,0 +1,32 @@
+{# templates/login/login.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block titulo_login %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+    <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <div class="formulario">
+            <div class="form-group">
+                <label for="username">Nombre de Usuario</label>
+                <input type="text" id="username" name="_username" value="{{ last_username }}" class="form-control" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="_password" class="form-control" required>
+            </div>
+            <div class="form-group text-center">
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </div>
+        </div>
+    </form>
+
+    {% if error %}
+        <div class="alerta">
+            <h4>⚠️ Credenciales inválidas ⚠️</h4>
+        </div>
+    {% endif %}
+{% endblock %}

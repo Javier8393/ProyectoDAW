@@ -1,0 +1,15 @@
+{# templates/furgoneta/edit.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar Furgoneta{% endblock %}
+
+{% block header_title %}Editar Furgoneta{% endblock %}
+
+{% block body %}
+<div class="bloque-principal">
+    <div class="bloque-central">
+         {{ include('furgoneta/_form.html.twig', {'button_label': 'Actualizar'}) }}
+    </div>
+</div>
+{% endblock %}

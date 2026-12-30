@@ -1,0 +1,26 @@
+{% set vehiculo = app.user.furgoneta.id ?? 'null' %}
+<div class="menu">
+    <h4>Bienvenido, {{ app.user.username }}</h4>
+    <div class="menu-nav">
+        <nav>
+            <ul>
+                <li><a class="btn btn-menu" href="{{ path('app_trabajador_show', {id: app.user.id}) }}">FICHA PERSONAL</a></li>
+                <li><a class="btn btn-menu" href="{{ path('app_furgoneta_show', {id: vehiculo}) }}">FURGONETA</a></li>
+                <li><a class="btn btn-menu" href="{{ path('app_furgoneta_pasajeros', {id: vehiculo}) }}">PASAJEROS</a></li>
+                <li><a class="btn btn-menu" href="{{ path('app_furgoneta_rutas', {id: vehiculo}) }}">RUTAS</a></li>
+                {% if is_granted('ROLE_ENCARGADO') %}
+                    <li><a class="btn btn-menu-dark" href="{{ path('app_trabajador_index') }}">TRABAJADORES</a></li>
+                    <li><a class="btn btn-menu-dark" href="{{ path('app_furgoneta_index') }}">FURGONETAS</a></li>
+                    <li><a class="btn btn-menu-dark" href="{{ path('app_pasajero_index') }}">PASAJEROS</a></li>
+                    <li><a class="btn btn-menu-dark" href="{{ path('app_trabajador_rutas') }}">RUTAS DE LOS CHOFERES</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+    <div class="menu-logout">
+        <form method="post" class="accion" action="{{ path('app_logout') }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <button class="btn btn-logout" id="logout" type="submit">Cerrar Sesión</button>
+        </form>
+    </div>
+</div>

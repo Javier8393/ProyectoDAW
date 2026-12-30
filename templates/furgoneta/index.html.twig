@@ -1,0 +1,55 @@
+{# templates/furgoneta/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Furgonetas{% endblock %}
+
+{% block header_title %}Furgonetas{% endblock %}
+
+{% from 'macros/macro.html.twig' import botonesAccion %}
+
+{% block body %}
+
+<div class="buscador">
+    <input type="text" id="buscadorInput" placeholder="Buscar furgoneta...">
+</div>
+<div class="scroll">
+    <a class="btn btn-success ocultar" href="{{ path('app_furgoneta_new') }}">Registrar furgoneta</a>
+    <table id="myTable" class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th class="ocultar-columna">Marca</th>
+                <th class="ocultar-columna">Matricula</th>
+                <th>Trabajador</th>
+                <th colspan="3" class="nowrap"><a class="btn btn-success" href="{{ path('app_furgoneta_new') }}">Registrar furgoneta</a></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for furgoneta in furgonetas %}
+            <tr>
+                <td>{{ furgoneta.nombreFurgoneta }}</td>
+                <td class="ocultar-columna">{{ furgoneta.marca }}</td>
+                <td class="ocultar-columna">{{ furgoneta.matricula }}</td>
+                <td>
+                    {% if furgoneta.trabajador is not null %}
+                        {{ furgoneta.trabajador.nombreTrabajador }}
+                    {% else %}
+                        Sin trabajador asignado
+                    {% endif %}
+                </td>
+                    {{ botonesAccion(furgoneta, 'furgoneta', {
+                        'show': {'class': 'primary', 'path': 'app_furgoneta_show', 'title': 'Ver detalles de la furgoneta', 'icon': '🛈'},
+                        'edit': {'class': 'success', 'path': 'app_furgoneta_edit', 'title': 'Editar furgoneta', 'icon': '✎'},
+                        'delete': {'class': 'danger', 'path': 'app_furgoneta_delete', 'title': 'Eliminar furgoneta', 'icon': '⌫', 'confirm': true, 'confirmMessage': '¿Estás seguro de que deseas eliminar a esta furgoneta?'}
+                    }) }}
+            </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" >No hay furgonetas</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

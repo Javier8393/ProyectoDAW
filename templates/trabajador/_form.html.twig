@@ -1,0 +1,13 @@
+{# templates/trabajador/_form.html.twig #}
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+        <div class="btn-form">
+            <button class="btn btn-primary">{{ button_label|default('Guardar') }}</button>
+            {% if app.user and app.request.attributes.get('_route') not in ['app_login', 'app_trabajador_new'] %}
+                <a href="{{ path(ruta_cancelar, {'id': trabajador.id}) }}" class="btn btn-danger">Cancelar</a>
+            {% else %}
+                <a href="{{ path('app_trabajador_index') }}" class="btn btn-danger">Cancelar</a>
+            {% endif %}
+        </div>
+{{ form_end(form) }}
